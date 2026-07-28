@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title></title>
+ 
+</head>
+<body>
+
+  <form id="form-aluno">
+    <input id="nome" placeholder="Nome">
+    <input id="idade" placeholder="Idade" type="number">
+    <input id="rm" placeholder="RM">
+    <button type="submit">Adicionar</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Idade</th>
+        <th>RM</th>
+      </tr>
+    </thead>
+    <tbody id="lista-alunos"></tbody>
+  </table>
+
+  <script>
+    const form = document.getElementById('form-aluno');
+    const tabela = document.getElementById('lista-alunos');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value;
+      const idade = document.getElementById('idade').value;
+      const rm = document.getElementById('rm').value;
+const novaLinha = `
+        <tr>
+          <td>${nome}</td>
+          <td>${idade}</td>
+          <td>${rm}</td>
+        </tr>
+      `;
+
+      tabela.insertAdjacentHTML('beforeend', novaLinha);
+      form.reset();
+      document.getElementById('nome').focus();
+    });
+  </script>
+
+</body>
+</html>
